@@ -20,37 +20,37 @@ services:
 
   backend:
     build:
-      context: .
-      dockerfile: Dockerfile.backend
+      context: ./backend
+      dockerfile: Dockerfile
     container_name: finsight-backend
-    env_file: .env
     environment:
       DATABASE_URL: postgresql+asyncpg://${POSTGRES_USER:-finsight}:${POSTGRES_PASSWORD:-finsight_dev}@db:5432/${POSTGRES_DB:-finsight_db}
-      DATABASE_URL_SYNC: postgresql://${POSTGRES_USER:-finsight}:${POSTGRES_PASSWORD:-finsight_dev}@db:5432/${POSTGRES_DB:-finsight_db}
+      DATABASE_URL_SYNC: postgresql+psycopg2://${POSTGRES_USER:-finsight}:${POSTGRES_PASSWORD:-finsight_dev}@db:5432/${POSTGRES_DB:-finsight_db}
+      SECRET_KEY: ${SECRET_KEY:-change-this-to-a-random-secret-key}
+      LOG_LEVEL: ${LOG_LEVEL:-INFO}
     ports:
       - "${BACKEND_PORT:-8000}:8000"
     depends_on:
       db:
         condition: service_healthy
-    volumes:
-      - ./ml/saved_models:/app/ml/saved_models
     networks:
       - finsight-net
+    restart: unless-stopped
 
   frontend:
     build:
-      context: .
-      dockerfile: Dockerfile.frontend
+      context: ./frontend
+      dockerfile: Dockerfile
     container_name: finsight-frontend
-    env_file: .env
     environment:
-      API_BASE_URL: http://backend:8000
+      API_BASE_URL: http://backend:8000/api/v1
     ports:
       - "${STREAMLIT_PORT:-8501}:8501"
     depends_on:
       - backend
     networks:
       - finsight-net
+    restart: unless-stopped
 
 volumes:
   pgdata:

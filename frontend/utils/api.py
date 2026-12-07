@@ -1,7 +1,9 @@
+import os
+
 import httpx
 import streamlit as st
 
-API_BASE = "http://localhost:8000/api/v1"
+API_BASE = os.getenv("API_BASE_URL", "http://localhost:8000/api/v1")
 TIMEOUT = 30.0
 
 
