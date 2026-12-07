@@ -21,6 +21,7 @@ def render_sidebar():
         st.page_link("pages/5_anomalias.py", label="⚠️ Anomalias")
         st.page_link("pages/6_liquidez.py", label="💰 Liquidez")
         st.page_link("pages/7_configuracion.py", label="⚙️ Configuracion")
+        st.page_link("pages/8_asistente.py", label="🤖 Asistente IA")
         st.divider()
         if st.button("🚪 Cerrar Sesion", use_container_width=True):
             logout()

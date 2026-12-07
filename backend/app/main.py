@@ -9,6 +9,7 @@ from app.api.v1 import (
     alerts,
     analytics,
     anomalies,
+    assistant,
     auth,
     categories,
     dashboard,
@@ -54,6 +55,7 @@ app.include_router(alerts.router, prefix=settings.API_V1_PREFIX)
 app.include_router(predictions.router, prefix=settings.API_V1_PREFIX)
 app.include_router(anomalies.router, prefix=settings.API_V1_PREFIX)
 app.include_router(liquidity.router, prefix=settings.API_V1_PREFIX)
+app.include_router(assistant.router, prefix=settings.API_V1_PREFIX)
 
 
 @app.get("/health")
