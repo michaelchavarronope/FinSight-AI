@@ -1,0 +1,4 @@
+date,type,category,amount,description,reference
+2025-01-15,income,Ventas,1500000.00,Venta de servicios enero,FAC-001
+2025-01-20,expense,Nomina,800000.00,Pago nomina quincenal,NOM-001
+2025-01-25,expense,Servicios publicos,150000.00,Pago energia electrica,SPU-001
