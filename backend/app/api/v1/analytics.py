@@ -100,7 +100,7 @@ async def seasonality_analysis(
 
 @router.get("/trend", response_model=TrendAnalysis)
 async def trend_analysis(
-    type: str = Query("income", regex="^(income|expense)$"),
+    type: str = Query("income", pattern="^(income|expense)$"),
     date_from: date | None = None,
     date_to: date | None = None,
     db: AsyncSession = Depends(get_db),
@@ -121,7 +121,7 @@ async def correlation_analysis(
 
 @router.get("/category-monthly", response_model=list[CategoryMonthlyItem])
 async def category_monthly_breakdown(
-    type: str = Query("expense", regex="^(income|expense)$"),
+    type: str = Query("expense", pattern="^(income|expense)$"),
     date_from: date | None = None,
     date_to: date | None = None,
     db: AsyncSession = Depends(get_db),
