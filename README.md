@@ -298,4 +298,3 @@ Ingeniería de Sistemas — 8vo semestre
 
 ## Licencia
 
-Este proyecto es un trabajo académico de portafolio.
