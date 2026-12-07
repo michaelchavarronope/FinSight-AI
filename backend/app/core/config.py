@@ -7,7 +7,7 @@ class Settings(BaseSettings):
     API_V1_PREFIX: str = "/api/v1"
 
     DATABASE_URL: str = "postgresql+asyncpg://finsight:finsight_dev@localhost:5432/finsight_db"
-    DATABASE_URL_SYNC: str = "postgresql://finsight:finsight_dev@localhost:5432/finsight_db"
+    DATABASE_URL_SYNC: str = "postgresql+psycopg2://finsight:finsight_dev@localhost:5432/finsight_db"
 
     SECRET_KEY: str = "change-this-to-a-random-secret-key"
     ALGORITHM: str = "HS256"
